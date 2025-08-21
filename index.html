@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deepika's Portfolio</title>
+<style>
+  /* Reset & base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #eee;
+    line-height: 1.6;
+  }
+  a {
+    color: #6186ff52;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  a:hover {
+    color: #7aa4ff;
+  }
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+  }
+
+  /* Navbar */
+  nav {
+    background: #1f1f1f;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  }
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  nav .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #61daff;
+    letter-spacing: 1.5px;
+    cursor: default;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+  nav ul li {
+    position: relative;
+  }
+  nav ul li a {
+    font-weight: 600;
+    padding: 10px 5px;
+  }
+  nav ul li a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #61e7ff;
+    transition: width 0.3s ease;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+  nav ul li a:hover::after,
+  nav ul li a.active::after {
+    width: 100%;
+  }
+
+  /* Hero Section (Home) */
+  header {
+    height: 100vh;
+    background: linear-gradient(135deg, #61b8ff, #72aaff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+  }
+  header h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+  }
+  header p {
+    font-size: 1.3rem;
+    max-width: 600px;
+    color: #d0f6ffcc;
+    margin-bottom: 40px;
+    font-weight: 500;
+  }
+  header a.btn {
+    background: #fff;
+    color: #61abff;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(97, 218, 255, 0.6);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  header a.btn:hover {
+    background: #3affff;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(58, 209, 255, 0.8);
+  }
+
+  /* Section styling */
+  section {
+    padding: 80px 0 60px;
+    scroll-margin-top: 70px;
+  }
+  section h2 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    color: #ff6f61;
+    letter-spacing: 1.2px;
+  }
+  section .underline {
+    width: 80px;
+    height: 4px;
+    background: #ff6f61;
+    margin: 0 auto 50px;
+    border-radius: 4px;
+  }
+
+  /* About */
+  #about .content {
+    max-width: 900px;
+    margin: auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ddd;
+  }
+
+  /* Skills */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+  }
+  .skill {
+    background: #1f1f1f;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(255,111,97,0.15);
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .skill:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255,111,97,0.3);
+  }
+  .skill .icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ff6f61;
+  }
+  .skill h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  /* Projects */
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+  }
+  .project-card {
+    background: #1f1f1f;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(255,111,97,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(255,111,97,0.35);
+  }
+  .project-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    filter: brightness(0.85);
+    transition: filter 0.3s ease;
+  }
+  .project-card:hover .project-image {
+    filter: brightness(1);
+  }
+  .project-info {
+    padding: 20px;
+  }
+  .project-info h3 {
+    color: #ff6f61;
+    margin-bottom: 10px;
+  }
+  .project-info p {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+  }
+  .project-info a {
+    font-weight: 600;
+    color: #ff6f61;
+    border: 1.5px solid #ff6f61;
+    padding: 7px 15px;
+    border-radius: 25px;
+    display: inline-block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .project-info a:hover {
+    background-color: #ff6f61;
+    color: #fff;
+  }
+
+  /* Contact */
+  #contact form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  #contact label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #ff6f61;
+  }
+  #contact input,
+  #contact textarea {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #222;
+    color: #eee;
+    resize: vertical;
+    box-shadow: inset 2px 2px 8px rgba(0,0,0,0.6);
+    transition: background-color 0.3s ease;
+  }
+  #contact input:focus,
+  #contact textarea:focus {
+    background-color: #333;
+    outline: none;
+  }
+  #contact button {
+    padding: 14px 0;
+    border: none;
+    background: #ff6f61;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,111,97,0.6);
+    transition: background-color 0.3s ease;
+  }
+  #contact button:hover {
+    background-color: #ff3e2f;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px 0;
+    background: #1f1f1f;
+    color: #777;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive Nav for small screens */
+  @media (max-width: 768px) {
+    nav .container {
+      flex-wrap: wrap;
+      height: auto;
+      padding: 10px 0;
+    }
+    nav ul {
+      width: 100%;
+      flex-direction: column;
+      gap: 10px;
+      display: none;
+      margin-top: 10px;
+    }
+    nav ul.active {
+      display: flex;
+    }
+    nav .menu-toggle {
+      display: block;
+      font-size: 1.8rem;
+      color: #ff6f61;
+      cursor: pointer;
+    }
+  }
+  @media (min-width: 769px) {
+    nav .menu-toggle {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Deepika</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul id="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="home">
+  <h1>Hello, I'm Deepika</h1>
+  <p>A passionate web developer crafting beautiful and performant websites with a blend of creativity and code.</p>
+  <a href="#projects" class="btn">View My Work</a>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="underline"></div>
+  <div class="content container">
+    <p>I'm Deepika, a dedicated web developer with a flair for creating engaging user experiences and clean, efficient code. I love turning ideas into reality with modern web technologies and have a strong eye for design and usability.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="underline"></div>
+  <div class="skills-grid container">
+    <div class="skill" title="HTML5">
+      <div class="icon">📝</div>
+      <h3>HTML5</h3>
+    </div>
+    <div class="skill" title="CSS3">
+      <div class="icon">🎨</div>
+      <h3>CSS3</h3>
+    </div>
+    <div class="skill" title="JavaScript">
+      <div class="icon">💻</div>
+      <h3>JavaScript</h3>
+    </div>
+    <div class="skill" title="React">
+      <div class="icon">⚛️</div>
+      <h3>React</h3>
+    </div>
+    <div class="skill" title="Responsive Design">
+      <div class="icon">📱</div>
+      <h3>Responsive Design</h3>
+    </div>
+    <div class="skill" title="Git & GitHub">
+      <div class="icon">🐙</div>
+      <h3>Git & GitHub</h3>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="underline"></div>
+  <div class="projects-grid container">
+    <div class="project-card">
+      <img src="https://via.placeholder.com/400x160.png?text=Project+1" alt="Project 1" class="project-image" />
+      <div class="project-info">
+        <h3>Portfolio Website</h3>
+        <p>A responsive portfolio website to showcase projects and skills using modern HTML5 and CSS3.</p>
+        <a href="#" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://via.placeholder.com/400x160.png?text=Project+2" alt="Project 2" class="project-image" />
+      <div class="project-info">
+        <h3>Todo App</h3>
+        <p>A dynamic todo list app built with React and localStorage integration for persistent state.</p>
+        <a href="#" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://via.placeholder.com/400x160.png?text=Project+3" alt="Project 3" class="project-image" />
+      <div class="project-info">
+        <h3>E-commerce Site</h3>
+        <p>A sleek and user-friendly e-commerce front-end with product filters and responsive layout.</p>
+        <a href="#" target="_blank" rel="noopener noreferrer">View Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="underline"></div>
+  <form class="container" action="mailto:deepika@example.com" method="post" enctype="text/plain">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="Name" placeholder="Your full name" required />
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="Message" rows="5" placeholder="Write your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 Deepika. All Rights Reserved.
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section, header');
+  const navItems = document.querySelectorAll('nav ul li a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      if (pageYOffset >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navItems.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href').substring(1) === current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
